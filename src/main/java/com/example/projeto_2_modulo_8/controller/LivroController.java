@@ -1,6 +1,7 @@
 package com.example.projeto_2_modulo_8.controller;
 
 import com.example.projeto_2_modulo_8.model.Livro;
+import com.example.projeto_2_modulo_8.model.dto.LivroResponseDTO;
 import com.example.projeto_2_modulo_8.service.LivroService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class LivroController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Livro>> listarTodas() {
+    public ResponseEntity<List<LivroResponseDTO>> listarTodas() {
         return ResponseEntity.ok(livroService.listarTodas());
     }
 

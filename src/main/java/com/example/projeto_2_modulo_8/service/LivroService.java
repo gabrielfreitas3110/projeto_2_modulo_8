@@ -2,10 +2,12 @@ package com.example.projeto_2_modulo_8.service;
 
 import com.example.projeto_2_modulo_8.model.Autor;
 import com.example.projeto_2_modulo_8.model.Livro;
+import com.example.projeto_2_modulo_8.model.dto.LivroResponseDTO;
 import com.example.projeto_2_modulo_8.repository.LivroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,8 +24,16 @@ public class LivroService {
         livroRepository.save(livro);
     }
 
-    public List<Livro> listarTodas() {
-        return livroRepository.findAll();
+    public List<LivroResponseDTO> listarTodas() {
+        List<Livro> livros =  livroRepository.findAll();
+        List<LivroResponseDTO> livroResponseDTOS = new ArrayList<>();
+
+        livros.forEach(livro -> {
+            LivroResponseDTO livroResponseDTO = new LivroResponseDTO(livro);
+            livroResponseDTOS.add(livroResponseDTO);
+        });
+
+        return livroResponseDTOS;
     }
 
     public Livro buscarPorId(Long id) {
